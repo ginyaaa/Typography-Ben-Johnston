@@ -1,0 +1,153 @@
+/*
+  WhoSection.css
+  
+  The WHO section uses a fixed-aspect inner canvas (1440 × 2000px) that
+  is scaled as one unit via CSS transform: scale() so ALL elements —
+  letters, images, text boxes — resize together and maintain their
+  relative positions across all screen widths.
+*/
+
+/* ── Outer section ── */
+.who-section {
+  position: relative;
+  background-color: #000;
+  /* height is set by JS to match scaled canvas height */
+  overflow: hidden;
+}
+
+/* ── Inner canvas ── */
+/*
+  The inner canvas is 1440px wide × 2000px tall at 1:1 scale.
+  Positioned so its horizontal centre always aligns with the viewport
+  centre, then scaled down from that same centre point.
+*/
+.who-inner {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: 2000px;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--who-scale, 1));
+}
+
+/* ── Large WHO letters ── */
+.who-letter {
+  position: absolute;
+  font-family: 'FOT-RodinBokutoh Pro', sans-serif;
+  font-weight: 800;
+  font-size: 350px;
+  line-height: 1;
+  color: white;
+  margin: 0;
+  pointer-events: none;
+  /* decode-animation initial characters — JS will replace */
+}
+
+/*
+  W — relax center_y = 408 + 147.5 = 555.5; top = 555.5 − 175 = 380.5 ≈ 381 px.
+*/
+.who-letter-w {
+  left: auto;
+  right: 560px;
+  top: 381px;
+  transform-origin: bottom center;
+}
+
+/*
+  H — ben center_y = 728+140.5 = 868.5; top = 868.5−175 = 693.5 ≈ 694.
+*/
+.who-letter-h {
+  left: 195px;
+  top: 694px;
+}
+
+/*
+  O — heartgold center_y = 1101+134.5 = 1235.5; top = 1235.5−175 = 1060.5 ≈ 1061.
+*/
+.who-letter-o {
+  left: 600px;
+  top: 1061px;
+}
+
+/* ── Text blocks ── */
+/* text1 — vertically centered with relax image (center_y=555.5, height≈233) */
+.who-text-1 {
+  position: absolute;
+  left: 195px;
+  top: 439px;
+  width: 300px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+/* text2 — centered between ben center (868.5) and O center (1236), midpoint=1052, height≈398 */
+.who-text-2 {
+  position: absolute;
+  left: 1000px;
+  top: 853px;
+  width: 280px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+/* ── Images ── */
+
+/* relax.svg — 316×295 */
+.who-img-relax {
+  position: absolute;
+  left: 964px;
+  top: 408px;
+  width: 316px;
+  height: 295px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.who-img-relax img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ben.svg — 302×281, row 2 −80px */
+.who-img-ben {
+  position: absolute;
+  left: 570px;
+  top: 728px;
+  width: 302px;
+  height: 281px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.who-img-ben img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* heartgold.svg — 288×269, row 3 −160px */
+.who-img-heartgold {
+  position: absolute;
+  left: 160px;
+  top: 1101px;
+  width: 288px;
+  height: 269px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.who-img-heartgold img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

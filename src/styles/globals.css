@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500&family=Inter:wght@600&family=Red+Hat+Mono:wght@500&family=Saira+Extra+Condensed:wght@800&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'FOT-RodinBokutoh Pro';
+  src: url('../assets/FOT-RodinBokutoh%20Pro%20EB.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FOT-Seurat Pro';
+  src: url('../assets/fonts/FOT-SEURAT%20PRO%20B.OTF') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'FOT-Seurat Pro', 'Gill Sans', 'Trebuchet MS', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+}
+
+/* ─────────────────────────────────────────────
+   Scroll-animated text containers
+   ───────────────────────────────────────────── */
+
+/* Scroll-animated text section — pinned to 100vh by ScrollTrigger */
+.anim-text-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* The div that holds the animated <p> elements */
+.anim-text {
+  width: 100%;
+}
+
+/* Each word: inline outer span, opacity+bg controlled by JS */
+.anim-text .word {
+  display: inline;
+  position: relative;
+  border-radius: 0.4em;
+  will-change: opacity, background-color;
+}
+
+/* Inner text span — starts invisible, revealed in last 10% of word reveal */
+.anim-text .word .word-text {
+  opacity: 0;
+}
+
+/* Keyword words get an inline-block pill so border-radius renders cleanly */
+.anim-text .word.keyword-wrapper {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0 0.35em;
+  border-radius: 2rem;
+  position: relative;
+  color: #141414;
+}
+
+/* Pill background behind each keyword */
+.anim-text .word.keyword-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #fff;
+  border-radius: 2rem;
+  z-index: -1;
+}
+
+/* ── Per-keyword accent colours ─────────────────── */
+
+/* Blue — discovery / perception */
+.anim-text .word.illusionistic::before,
+.anim-text .word.illusions::before,
+.anim-text .word.influential::before,
+.anim-text .word.significant::before {
+  background-color: #65d3ff;
+}
+
+/* Yellow — impact / importance */
+.anim-text .word.spatial::before,
+.anim-text .word.architectural::before,
+.anim-text .word.contribution::before,
+.anim-text .word.enduring::before {
+  background-color: #edd765;
+}
+
+/* Orange — energy / craft */
+.anim-text .word.experimental::before,
+.anim-text .word.sculptural::before,
+.anim-text .word.craft::before,
+.anim-text .word.innovation::before {
+  background-color: #ff7e5f;
+}
+
+/* Green — type-specific */
+.anim-text .word.lettering::before,
+.anim-text .word.murals::before,
+.anim-text .word.typography::before,
+.anim-text .word.typographer::before,
+.anim-text .word.dimensional::before {
+  background-color: #a8ff78;
+}

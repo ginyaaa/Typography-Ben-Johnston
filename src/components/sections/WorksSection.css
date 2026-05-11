@@ -1,0 +1,142 @@
+/*
+  WorksSection.css
+
+  1440 × 2850 px inner canvas, scaled via CSS transform: scale()
+  — same approach as WhoSection.
+
+  Figma node 7:119  — all positions are 1:1 canvas-space pixels.
+  Letters use Figma centre-y values as `top`; `translateY(-50%)` on
+  the wrapper centres them on that y coordinate.
+*/
+
+/* ── Outer section ── */
+.works-section {
+  position: relative;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* ── Inner canvas ── */
+.works-inner {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: 2850px;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--works-scale, 1));
+  z-index: 2;
+}
+
+/* Letters + text sit above the cylinder */
+.works-wrap,
+.works-text {
+  z-index: 2;
+}
+
+/* ── Letter wrappers ──
+   `top` = Figma centre-y; wrapper is translateY(-50%) so the letter
+   visually centres on that y.  GSAP animates rotation on the <p>
+   inside — no CSS transform on <p>. */
+.works-wrap {
+  position: absolute;
+}
+
+/* W  centre-y: 871 */
+.works-w-wrap {
+  left: 52px;
+  top: 871px;
+  transform: translateY(-50%);
+}
+
+/* O  centre-y: 1238 */
+.works-o-wrap {
+  left: 71px;
+  top: 1238px;
+  transform: translateY(-50%);
+}
+
+/* R  centre-y: 1605 */
+.works-r-wrap {
+  left: 52px;
+  top: 1605px;
+  transform: translateY(-50%);
+}
+
+/* K  centre-y: 2072 */
+.works-k-wrap {
+  left: 47px;
+  top: 2072px;
+  transform: translateY(-50%);
+}
+
+/* S  centre-y: 2409 */
+.works-s-wrap {
+  left: 75px;
+  top: 2409px;
+  transform: translateY(-50%);
+}
+
+/* ── Letters ── same size as WHO section letters (350px) */
+.works-letter {
+  font-family: 'FOT-RodinBokutoh Pro', sans-serif;
+  font-weight: 800;
+  font-size: 350px;
+  line-height: 1;
+  color: white;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* ── Three.js canvas (fixed-size, not inside scaled inner) ── */
+.works-threejs-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;  opacity: 0;
+  will-change: opacity;}
+
+/* ── Text blocks — same sizing as WHO section —————————————————
+   Figma: left = calc(50% + 427px) = 1147 px on 1440 canvas.
+   `top` = Figma centre-y; translateY(-50%) centres on that y. */
+.works-text {
+  position: absolute;
+  left: 1147px;
+  transform: translateY(-50%);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.5;
+  color: white;
+  letter-spacing: -0.02em;
+}
+
+.works-text p {
+  margin: 0;
+}
+
+/* Text 1 — centre-y: 890 px */
+.works-text-1 {
+  top: 890px;
+  width: 300px;
+}
+
+/* Text 2 — centre-y: 1367 px */
+.works-text-2 {
+  top: 1367px;
+  width: 300px;
+}
+
+/* Text 3 — centre-y: 1927 px */
+.works-text-3 {
+  top: 1927px;
+  width: 300px;
+}
+
+/* Red highlight words */
+.works-red {
+  color: red;
+}

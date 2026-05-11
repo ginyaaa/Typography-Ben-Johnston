@@ -1,0 +1,217 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   ImpactSection.css
+
+   One centered section — scales down on tablet/mobile via clamp() + vw units.
+   Background is always #000.
+   Sub-sections that need full-viewport width break out with left/transform trick.
+───────────────────────────────────────────────────────────────────────── */
+
+/* ── Outer section ── */
+.impact-section {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  /* No large top padding — same visual gap as WHO→WORKS (sections just stack) */
+}
+
+/* ── Centered inner — max 1440px, centered, scales content proportionally ── */
+.impact-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── 1. CODESTRETCH ────────────────────────────────────────────────────── */
+
+/* Full-viewport height pinned section; title horizontally centered on screen */
+.impact-stretch-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100svh;
+  background: #000;
+  overflow: hidden;
+  /* Break out of impact-inner centering to fill full viewport width */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* IMPACT title — same font scale as WORKS letters (350px at 1440px) */
+.impact-title {
+  font-family: 'FOT-RodinBokutoh Pro', sans-serif;
+  font-weight: 800;
+  font-size: clamp(72px, 24.3vw, 350px);
+  line-height: 1;
+  letter-spacing: -0.11em;
+  white-space: nowrap;
+  color: #fff;
+  margin: 0;
+  display: block;
+  will-change: transform;
+  text-align: center;
+}
+
+/* ── 2. CODECLIMB ──────────────────────────────────────────────────────── */
+
+/* 100px below IMPACT header; 2 equal columns
+   Bottom padding reduced by 50px compared to original (50px instead of 100px)
+   so the gap to the CODEWARP image row is tighter */
+.impact-climb-section {
+  display: flex;
+  gap: clamp(24px, 5.5vw, 80px);
+  padding: 100px clamp(24px, 9.3vw, 134px) 50px;
+  background: #000;
+  align-items: flex-start;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+.impact-climb-text {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: clamp(16px, 2.4vw, 35px);
+  line-height: 1.57;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+
+/* ── 3. CODEWARP ───────────────────────────────────────────────────────── */
+
+.impact-warp-section {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.impact-warp-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 4. CODEEXPLODE ────────────────────────────────────────────────────── */
+
+/* Pinned full-viewport section.
+   Flex column: text upper 42%, images fill remaining 58%.
+   Spacing above text == spacing between text and images (equal padding). */
+.impact-explode-section {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+/* Upper — text centered with equal padding top and bottom */
+.impact-explode-text-wrap {
+  flex: 0 0 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Same padding top and bottom = equal spacing above text and below text */
+  padding: clamp(24px, 4vh, 60px) clamp(16px, 5vw, 80px) clamp(24px, 4vh, 60px);
+}
+
+.impact-explode-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 2vw, 30px);
+  line-height: 1.57;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  max-width: min(916px, 90vw);
+  text-align: center;
+  margin: 0;
+}
+
+/* Lower — images fill the remaining space, no top gap (text-wrap provides equal spacing) */
+.impact-explode-images {
+  flex: 1;
+  display: flex;
+  gap: clamp(8px, 1.4vw, 20px);
+  padding: 0 clamp(16px, 8.5vw, 122px) clamp(24px, 4vh, 60px);
+}
+
+/* Physics char spans */
+.impact-explode-char {
+  display: inline-block;
+  pointer-events: none;
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+  position: absolute;
+  z-index: 10;
+}
+
+/* Images */
+.impact-image {
+  flex: 1;
+  border-radius: 30px;
+}
+
+.impact-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 5. Long text + back to top ────────────────────────────────────────── */
+
+.impact-long-section {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: clamp(48px, 5.5vw, 80px) clamp(24px, 13.5vw, 194px) clamp(80px, 8.3vw, 120px);
+  background: #000;
+  box-sizing: border-box;
+}
+
+/* Rag left */
+.impact-long-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: clamp(16px, 2.4vw, 35px);
+  line-height: 1.57;
+  letter-spacing: -0.02em;
+  color: #fff;
+  max-width: 1434px;
+  text-align: left;
+  margin: 0 0 clamp(40px, 5.5vw, 80px);
+}
+
+.impact-back-to-top {
+  display: block;
+  text-align: right;
+  font-family: 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  font-size: clamp(28px, 3.5vw, 50px);
+  color: #fff;
+  text-decoration: underline;
+  letter-spacing: -0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.impact-back-to-top:hover {
+  opacity: 0.7;
+}
+
